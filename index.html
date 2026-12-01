@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TRYFIT AI | Your Virtual Fashion Store</title>
+
+<title>TRYFIT AI | Fashion Shopping</title>
 
 <style>
 * {
@@ -25,27 +26,27 @@ header {
   background: white;
   padding: 20px 7%;
   display: flex;
-  align-items: center;
   justify-content: space-between;
+  align-items: center;
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 2px 15px #0000000c;
+  box-shadow: 0 2px 12px #0000000c;
 }
 
 .logo {
   font-size: 27px;
   font-weight: 900;
   color: #d95e8c;
-  cursor: pointer;
 }
 
 .logo span { color: #382833; }
 
 nav {
   display: flex;
-  gap: 22px;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
 }
 
 nav a {
@@ -68,14 +69,14 @@ nav a:hover { color: #d95e8c; }
 
 .hero h1 {
   font-size: clamp(42px, 6vw, 68px);
-  margin: 18px 0;
   line-height: 1.1;
+  margin: 18px 0;
 }
 
 .hero p {
-  line-height: 1.8;
   color: #76636d;
-  margin-bottom: 20px;
+  line-height: 1.8;
+  margin-bottom: 22px;
 }
 
 .hero img {
@@ -96,11 +97,11 @@ button {
   background: #d95e8c;
   color: white;
   border: none;
-  padding: 12px 20px;
+  padding: 12px 19px;
   border-radius: 8px;
   cursor: pointer;
   font-weight: bold;
-  margin: 5px 3px;
+  margin: 4px;
 }
 
 button:hover { background: #b94675; }
@@ -125,14 +126,57 @@ h2 {
   margin-bottom: 25px;
 }
 
+.search-area {
+  max-width: 650px;
+  margin: 20px auto;
+}
+
 .search {
   width: 100%;
-  max-width: 450px;
-  padding: 14px;
+  padding: 15px;
   border: 1px solid #e8cbd7;
-  border-radius: 9px;
+  border-radius: 10px;
   outline-color: #d95e8c;
+  font-size: 15px;
+}
+
+.category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 22px auto;
+}
+
+.category-filters button {
+  border-radius: 25px;
+  padding: 11px 18px;
+  background: white;
+  color: #d95e8c;
+  border: 1px solid #e8cbd7;
+}
+
+.category-filters button.active,
+.category-filters button:hover {
+  background: #d95e8c;
+  color: white;
+}
+
+.sort-area {
   margin: 15px 0;
+}
+
+.sort-area select {
+  padding: 11px;
+  border: 1px solid #e8cbd7;
+  border-radius: 8px;
+  background: white;
+}
+
+#result-count {
+  color: #887680;
+  margin: 15px;
+  font-size: 14px;
 }
 
 .products {
@@ -156,13 +200,21 @@ h2 {
 
 .card img {
   width: 100%;
-  height: 250px;
+  height: 245px;
   object-fit: cover;
 }
 
 .card-content { padding: 15px; }
 
-.card h3 { font-size: 17px; }
+.card-content h3 {
+  font-size: 17px;
+  margin: 8px 0;
+}
+
+.category-name {
+  color: #987d8a;
+  font-size: 12px;
+}
 
 .price {
   color: #d95e8c;
@@ -172,32 +224,29 @@ h2 {
 
 .heart {
   position: absolute;
-  right: 12px;
   top: 12px;
+  right: 12px;
   background: white;
   color: #d95e8c;
-  font-size: 20px;
-  padding: 7px 11px;
+  font-size: 21px;
+  padding: 6px 11px;
   border-radius: 50%;
+}
+
+.card-content button {
+  font-size: 12px;
+  padding: 10px;
 }
 
 .try-section { background: #fff0f5; }
 
 .try-box {
-  max-width: 700px;
+  max-width: 650px;
   background: white;
   padding: 30px;
   margin: 25px auto;
   border-radius: 15px;
   border: 1px solid #f1d8e2;
-}
-
-.try-box img {
-  width: 220px;
-  max-height: 300px;
-  object-fit: contain;
-  display: block;
-  margin: 20px auto;
 }
 
 .upload-area {
@@ -208,9 +257,28 @@ h2 {
   margin: 20px 0;
 }
 
-input[type=file] {
+.upload-area input {
   max-width: 100%;
   margin: 15px;
+}
+
+#photo-preview {
+  max-width: 230px;
+  max-height: 300px;
+  object-fit: contain;
+  display: block;
+  margin: 20px auto;
+  border-radius: 10px;
+}
+
+.notice {
+  color: #a24c70;
+  background: #fff0f5;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 15px;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .steps {
@@ -221,8 +289,8 @@ input[type=file] {
 }
 
 .step {
-  padding: 25px;
   background: #fff0f5;
+  padding: 25px;
   border-radius: 13px;
 }
 
@@ -244,12 +312,13 @@ input[type=file] {
   padding: 15px;
   border-radius: 10px;
   margin: 12px auto;
-  max-width: 600px;
+  max-width: 650px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   box-shadow: 0 2px 10px #0000000b;
+  text-align: left;
 }
 
 .cart-item img {
@@ -261,10 +330,12 @@ input[type=file] {
 
 .cart-item button { background: #b94675; }
 
+.cart-item-info { flex: 1; }
+
 .about {
-  line-height: 1.9;
-  max-width: 900px;
+  max-width: 850px;
   margin: auto;
+  line-height: 1.9;
 }
 
 footer {
@@ -277,31 +348,39 @@ footer {
 
 footer span { color: #ef8caf; }
 
-.notice {
-  color: #a24c70;
-  background: #fff0f5;
-  padding: 12px;
-  border-radius: 8px;
-  margin-top: 15px;
-  font-size: 13px;
+.empty {
+  color: #887680;
+  padding: 30px;
 }
 
-@media(max-width: 850px) {
-  .products { grid-template-columns: repeat(2, 1fr); }
+@media(max-width: 900px) {
+  .products { grid-template-columns: repeat(3, 1fr); }
   .steps { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media(max-width: 600px) {
-  header { flex-direction: column; gap: 15px; }
-  nav { flex-wrap: wrap; justify-content: center; gap: 13px; }
-  .hero { grid-template-columns: 1fr; text-align: center; }
+@media(max-width: 650px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav { justify-content: center; }
+
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
   .hero img { height: 300px; }
-  .products { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .card img { height: 180px; }
+
+  .products { grid-template-columns: repeat(2, 1fr); }
+
+  .card img { height: 190px; }
+
   section { padding: 40px 5%; }
 }
 
-@media(max-width: 370px) {
+@media(max-width: 380px) {
   .products { grid-template-columns: 1fr; }
 }
 </style>
@@ -311,6 +390,7 @@ footer span { color: #ef8caf; }
 
 <header>
   <div class="logo">TRYFIT <span>AI</span></div>
+
   <nav>
     <a href="#home">Home</a>
     <a href="#shop">Shop</a>
@@ -326,14 +406,18 @@ footer span { color: #ef8caf; }
 <div class="hero" id="home">
   <div>
     <div class="tag">THE FUTURE OF FASHION</div>
+
     <h1>Your Style.<br>Your Choice.</h1>
+
     <p>
       Discover your favourite outfits and explore a
       smarter way of online fashion shopping with TRYFIT AI.
     </p>
+
     <button onclick="location.href='#shop'">
       Explore Collection →
     </button>
+
     <button class="secondary" onclick="location.href='#tryon'">
       Try It Now ✨
     </button>
@@ -341,37 +425,72 @@ footer span { color: #ef8caf; }
 
   <img
     src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=900"
-    alt="Fashion collection">
+    alt="Fashion model">
 </div>
 
 <!-- SHOP -->
 
 <section id="shop">
-  <h2>Explore Our Collection</h2>
-  <p class="subtitle">Discover styles that express you.</p>
 
-  <input
-    class="search"
-    id="search"
-    placeholder="Search your favourite outfit..."
-    oninput="displayProducts()">
+  <h2>Explore Our Collection</h2>
+
+  <p class="subtitle">
+    Find your favourite fashion products.
+  </p>
+
+  <div class="search-area">
+    <input
+      class="search"
+      id="search"
+      type="search"
+      placeholder="Search jackets, shirts, jeans, dresses..."
+      oninput="displayProducts()">
+  </div>
+
+  <div class="category-filters">
+    <button class="active" onclick="setCategory('All',this)">All</button>
+    <button onclick="setCategory('Jackets',this)">Jackets</button>
+    <button onclick="setCategory('Shirts',this)">Shirts</button>
+    <button onclick="setCategory('Jeans',this)">Jeans</button>
+    <button onclick="setCategory('Dresses',this)">Dresses</button>
+    <button onclick="setCategory('Tops',this)">Tops</button>
+    <button onclick="setCategory('Hoodies',this)">Hoodies</button>
+    <button onclick="setCategory('Shoes',this)">Shoes</button>
+  </div>
+
+  <div class="sort-area">
+    <label for="sort">Sort by: </label>
+    <select id="sort" onchange="displayProducts()">
+      <option value="default">Recommended</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+      <option value="name">Name: A to Z</option>
+    </select>
+  </div>
+
+  <p id="result-count"></p>
 
   <div class="products" id="product-list"></div>
+
 </section>
 
 <!-- VIRTUAL TRY ON -->
 
 <section class="try-section" id="tryon">
+
   <h2>AI Virtual Try-On ✨</h2>
+
   <p class="subtitle">
-    Upload your photo and select an outfit.
+    Upload a photo and select your favourite outfit.
   </p>
 
   <div class="try-box">
-    <h3>Your Photo</h3>
+
+    <h3>Upload Your Photo</h3>
 
     <div class="upload-area">
-      <p>Choose a photo from your device</p>
+
+      <p>Select an image from your device.</p>
 
       <input
         type="file"
@@ -380,6 +499,7 @@ footer span { color: #ef8caf; }
         onchange="uploadPhoto(event)">
 
       <img id="photo-preview" hidden alt="Uploaded photo">
+
     </div>
 
     <h3 id="chosen">No outfit selected</h3>
@@ -389,23 +509,29 @@ footer span { color: #ef8caf; }
     </button>
 
     <p id="try-message" class="notice">
-      Your uploaded photo stays in this browser demo.
+      Upload a photo and select an outfit to continue.
     </p>
 
     <p style="font-size:12px;color:#888;margin-top:15px">
-      This is a demo preview. Real AI outfit generation
-      requires a separate AI service.
+      Demo only: actual AI clothing generation is not connected.
     </p>
+
   </div>
+
 </section>
 
 <!-- HOW IT WORKS -->
 
 <section>
+
   <h2>How TRYFIT AI Works</h2>
-  <p class="subtitle">Your shopping journey in four simple steps.</p>
+
+  <p class="subtitle">
+    Your shopping journey in four simple steps.
+  </p>
 
   <div class="steps">
+
     <div class="step">
       <span>01</span>
       <h3>Browse</h3>
@@ -415,13 +541,13 @@ footer span { color: #ef8caf; }
     <div class="step">
       <span>02</span>
       <h3>Upload</h3>
-      <p>Upload a suitable photo with your consent.</p>
+      <p>Choose an image for the demonstration.</p>
     </div>
 
     <div class="step">
       <span>03</span>
-      <h3>Preview</h3>
-      <p>Select an outfit and explore your preview.</p>
+      <h3>Select</h3>
+      <p>Choose an outfit from our collection.</p>
     </div>
 
     <div class="step">
@@ -429,161 +555,360 @@ footer span { color: #ef8caf; }
       <h3>Shop</h3>
       <p>Add your favourite products to your cart.</p>
     </div>
+
   </div>
+
 </section>
 
 <!-- WISHLIST -->
 
 <section id="wishlist">
+
   <h2>My Wishlist ♥</h2>
-  <p class="subtitle">Your saved favourite outfits.</p>
+
+  <p class="subtitle">
+    Your favourite saved outfits.
+  </p>
+
   <div class="products" id="wishlist-list"></div>
+
 </section>
 
 <!-- CART -->
 
 <section id="cart">
+
   <h2>My Shopping Cart 🛍️</h2>
+
   <div id="cart-items"></div>
+
   <h3 id="total">Total: ₹0</h3>
-  <button onclick="checkout()">Continue Shopping</button>
+
+  <button onclick="checkout()">
+    Proceed to Checkout
+  </button>
+
 </section>
 
 <!-- ABOUT -->
 
 <section id="about">
+
   <div class="about">
+
     <h2>About TRYFIT AI</h2>
+
     <p>
       TRYFIT AI is an innovative online fashion marketplace
       where technology meets fashion.
 
-      Our platform aims to help shoppers explore multiple
-      brands, discover new outfits and preview clothing
-      before making a purchase.
+      Our platform helps shoppers discover clothing,
+      explore different categories and find their favourite
+      fashion products.
 
       Our mission is to make online fashion shopping
-      more visual, personal and convenient.
+      more visual, convenient and enjoyable.
     </p>
 
     <br>
+
     <h3>See it on you. Love it. Buy it.</h3>
+
   </div>
+
 </section>
 
 <footer>
+
   <h2>TRYFIT <span>AI</span></h2>
+
   <p>See it on you. Love it. Buy it.</p>
+
   <p>© 2026 TRYFIT AI. All Rights Reserved.</p>
+
 </footer>
 
 <script>
 
+// PRODUCT DATABASE
+
 const products = [
+
   {
     id: 1,
     name: "Pink Summer Dress",
+    category: "Dresses",
+    keywords: "pink women summer party",
     price: 1299,
     image: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=600"
   },
+
   {
     id: 2,
     name: "White Casual Shirt",
+    category: "Shirts",
+    keywords: "white men women casual",
     price: 899,
     image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600"
   },
+
   {
     id: 3,
     name: "Classic Denim Jeans",
+    category: "Jeans",
+    keywords: "blue denim pants men women",
     price: 1499,
     image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600"
   },
+
   {
     id: 4,
     name: "Elegant Party Dress",
+    category: "Dresses",
+    keywords: "party elegant women",
     price: 1899,
     image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=600"
   },
+
   {
     id: 5,
     name: "Casual Fashion Outfit",
+    category: "Tops",
+    keywords: "casual outfit fashion",
     price: 1099,
     image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600"
   },
+
   {
     id: 6,
     name: "Stylish Summer Top",
+    category: "Tops",
+    keywords: "summer top women",
     price: 799,
     image: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?w=600"
   },
+
   {
     id: 7,
     name: "Modern Fashion Look",
+    category: "Tops",
+    keywords: "modern fashion outfit",
     price: 1599,
     image: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600"
   },
+
   {
     id: 8,
     name: "Trendy Outfit",
+    category: "Dresses",
+    keywords: "trendy fashion women",
     price: 1399,
     image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600"
+  },
+
+  {
+    id: 9,
+    name: "Classic Leather Jacket",
+    category: "Jackets",
+    keywords: "leather black winter men women",
+    price: 2499,
+    image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600"
+  },
+
+  {
+    id: 10,
+    name: "Denim Jacket",
+    category: "Jackets",
+    keywords: "blue denim casual women men",
+    price: 1999,
+    image: "https://images.unsplash.com/photo-1543076447-215ad9ba6923?w=600"
+  },
+
+  {
+    id: 11,
+    name: "Winter Jacket",
+    category: "Jackets",
+    keywords: "winter warm padded jacket",
+    price: 2999,
+    image: "https://images.unsplash.com/photo-1544923246-77307dd654cb?w=600"
+  },
+
+  {
+    id: 12,
+    name: "Casual Hoodie",
+    category: "Hoodies",
+    keywords: "hoodie sweatshirt winter casual",
+    price: 1199,
+    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600"
+  },
+
+  {
+    id: 13,
+    name: "Black Hoodie",
+    category: "Hoodies",
+    keywords: "black sweatshirt men women",
+    price: 999,
+    image: "https://images.unsplash.com/photo-1578681994506-b8f463449011?w=600"
+  },
+
+  {
+    id: 14,
+    name: "Casual Sneakers",
+    category: "Shoes",
+    keywords: "sneakers shoes casual footwear",
+    price: 1799,
+    image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"
+  },
+
+  {
+    id: 15,
+    name: "White Fashion Shirt",
+    category: "Shirts",
+    keywords: "white formal shirt office",
+    price: 1099,
+    image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600"
+  },
+
+  {
+    id: 16,
+    name: "Blue Denim Shirt",
+    category: "Shirts",
+    keywords: "blue denim shirt casual",
+    price: 1299,
+    image: "https://images.unsplash.com/photo-1603252109303-2751441dd157?w=600"
   }
+
 ];
+
+// WEBSITE DATA
 
 let cart = [];
 let wishlist = [];
 let selected = null;
 let uploadedPhoto = null;
+let activeCategory = "All";
+
+// PRODUCT SEARCH AND DISPLAY
 
 function displayProducts() {
 
-  const search = document.getElementById("search")
-    .value.toLowerCase();
+  const search = document
+    .getElementById("search")
+    .value.toLowerCase()
+    .trim();
 
-  const filtered = products.filter(product =>
-    product.name.toLowerCase().includes(search)
-  );
+  const sort = document.getElementById("sort").value;
 
-  document.getElementById("product-list").innerHTML =
-    filtered.map(product => `
-      <div class="card">
-        <img src="${product.image}" alt="${product.name}">
-        <button class="heart"
-          onclick="toggleWishlist(${product.id})">
-          ${wishlist.some(p => p.id === product.id) ? "♥" : "♡"}
+  let filtered = products.filter(product => {
+
+    const searchableText = (
+      product.name + " " +
+      product.category + " " +
+      product.keywords
+    ).toLowerCase();
+
+    const matchesSearch =
+      searchableText.includes(search);
+
+    const matchesCategory =
+      activeCategory === "All" ||
+      product.category === activeCategory;
+
+    return matchesSearch && matchesCategory;
+
+  });
+
+  if (sort === "low") {
+    filtered.sort((a, b) => a.price - b.price);
+  }
+
+  if (sort === "high") {
+    filtered.sort((a, b) => b.price - a.price);
+  }
+
+  if (sort === "name") {
+    filtered.sort((a, b) => a.name.localeCompare(b.name));
+  }
+
+  document.getElementById("result-count").innerText =
+    filtered.length + " products found";
+
+  const box = document.getElementById("product-list");
+
+  if (filtered.length === 0) {
+    box.innerHTML =
+      '<p class="empty">No products found. Try another search.</p>';
+    return;
+  }
+
+  box.innerHTML = filtered.map(product => `
+
+    <div class="card">
+
+      <img src="${product.image}" alt="${product.name}">
+
+      <button class="heart"
+        onclick="toggleWishlist(${product.id})">
+        ${wishlist.some(p => p.id === product.id) ? "♥" : "♡"}
+      </button>
+
+      <div class="card-content">
+
+        <p class="category-name">${product.category}</p>
+
+        <h3>${product.name}</h3>
+
+        <p class="price">₹${product.price}</p>
+
+        <button onclick="addCart(${product.id})">
+          Add to Cart
         </button>
 
-        <div class="card-content">
-          <h3>${product.name}</h3>
-          <p class="price">₹${product.price}</p>
+        <button onclick="selectProduct(${product.id})">
+          Try On
+        </button>
 
-          <button onclick="addCart(${product.id})">
-            Add to Cart
-          </button>
-
-          <button onclick="selectProduct(${product.id})">
-            Try On
-          </button>
-        </div>
       </div>
-    `).join("");
+
+    </div>
+
+  `).join("");
 
 }
+
+// CATEGORY FILTER
+
+function setCategory(category, button) {
+
+  activeCategory = category;
+
+  document.querySelectorAll(".category-filters button")
+    .forEach(btn => btn.classList.remove("active"));
+
+  button.classList.add("active");
+
+  displayProducts();
+
+}
+
+// SHOPPING CART
 
 function addCart(id) {
 
   const product = products.find(p => p.id === id);
 
   cart.push(product);
+
   updateCart();
 
-  alert("Product added to cart!");
+  alert(product.name + " added to your cart!");
 
 }
 
 function removeCart(index) {
 
   cart.splice(index, 1);
+
   updateCart();
 
 }
@@ -591,59 +916,112 @@ function removeCart(index) {
 function updateCart() {
 
   const box = document.getElementById("cart-items");
+
   let total = 0;
 
-  box.innerHTML = cart.map((item, index) => {
+  if (cart.length === 0) {
 
-    total += item.price;
+    box.innerHTML =
+      '<p class="empty">Your shopping cart is empty.</p>';
 
-    return `
-      <div class="cart-item">
-        <img src="${item.image}" alt="">
-        <span>${item.name}<br>₹${item.price}</span>
-        <button onclick="removeCart(${index})">
-          Remove
-        </button>
-      </div>
-    `;
+  } else {
 
-  }).join("");
+    box.innerHTML = cart.map((item, index) => {
+
+      total += item.price;
+
+      return `
+
+        <div class="cart-item">
+
+          <img src="${item.image}" alt="${item.name}">
+
+          <div class="cart-item-info">
+            <strong>${item.name}</strong>
+            <p class="price">₹${item.price}</p>
+          </div>
+
+          <button onclick="removeCart(${index})">
+            Remove
+          </button>
+
+        </div>
+
+      `;
+
+    }).join("");
+
+  }
 
   document.getElementById("total").innerText =
     "Total: ₹" + total;
 
 }
 
+// WISHLIST
+
 function toggleWishlist(id) {
 
-  if (wishlist.some(p => p.id === id)) {
+  const exists = wishlist.some(p => p.id === id);
+
+  if (exists) {
+
     wishlist = wishlist.filter(p => p.id !== id);
+
   } else {
+
     wishlist.push(products.find(p => p.id === id));
+
   }
 
   displayProducts();
+
   displayWishlist();
 
 }
 
 function displayWishlist() {
 
-  document.getElementById("wishlist-list").innerHTML =
-    wishlist.map(product => `
-      <div class="card">
-        <img src="${product.image}" alt="${product.name}">
-        <div class="card-content">
-          <h3>${product.name}</h3>
-          <p class="price">₹${product.price}</p>
-          <button onclick="toggleWishlist(${product.id})">
-            Remove from Wishlist
-          </button>
-        </div>
+  const box = document.getElementById("wishlist-list");
+
+  if (wishlist.length === 0) {
+
+    box.innerHTML =
+      '<p class="empty">Your wishlist is empty.</p>';
+
+    return;
+
+  }
+
+  box.innerHTML = wishlist.map(product => `
+
+    <div class="card">
+
+      <img src="${product.image}" alt="${product.name}">
+
+      <div class="card-content">
+
+        <h3>${product.name}</h3>
+
+        <p class="price">₹${product.price}</p>
+
+        <button onclick="addCart(${product.id})">
+          Add to Cart
+        </button>
+
+        <button onclick="toggleWishlist(${product.id})">
+          Remove ♥
+        </button>
+
       </div>
-    `).join("");
+
+    </div>
+
+  `).join("");
 
 }
+
+// VIRTUAL TRY-ON DEMO
 
 function selectProduct(id) {
 
@@ -663,12 +1041,12 @@ function uploadPhoto(event) {
   if (!file) return;
 
   if (!file.type.startsWith("image/")) {
-    alert("Please select an image.");
+    alert("Please select a valid image.");
     return;
   }
 
   if (file.size > 5 * 1024 * 1024) {
-    alert("Please select an image under 5 MB.");
+    alert("Please select an image smaller than 5 MB.");
     return;
   }
 
@@ -678,9 +1056,11 @@ function uploadPhoto(event) {
 
     uploadedPhoto = e.target.result;
 
-    const preview = document.getElementById("photo-preview");
+    const preview =
+      document.getElementById("photo-preview");
 
     preview.src = uploadedPhoto;
+
     preview.hidden = false;
 
     document.getElementById("try-message").innerText =
@@ -700,28 +1080,41 @@ function previewOutfit() {
   }
 
   if (!selected) {
-    alert("Please select an outfit first.");
+    alert("Please select an outfit from the shop first.");
     return;
   }
 
   document.getElementById("try-message").innerText =
-    "Photo uploaded and " + selected.name +
-    " selected! Real AI generation is not connected yet.";
+    "Your photo and " + selected.name +
+    " are ready! Actual AI outfit generation is not connected yet.";
 
 }
+
+// CHECKOUT DEMO
 
 function checkout() {
 
   if (cart.length === 0) {
-    alert("Your cart is empty!");
+
+    alert("Your shopping cart is empty!");
+
   } else {
-    alert("Your cart is ready! Real payment checkout is not connected yet.");
+
+    alert(
+      "Your cart contains " + cart.length +
+      " products. Real payment checkout is not connected yet."
+    );
+
   }
 
 }
 
+// INITIALIZE WEBSITE
+
 displayProducts();
+
 updateCart();
+
 displayWishlist();
 
 </script>
